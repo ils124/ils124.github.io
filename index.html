@@ -5,116 +5,142 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마이미의원 링크</title>
 <meta name="description" content="마이미의원 선릉 · 예약, 상담, 오시는 길">
-<meta name="theme-color" content="#3a1f2b">
+<meta name="theme-color" content="#123630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nanum+Myeongjo:wght@700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: quiet, premium, skin-clinic calm
-   IDEA: a clinic's printed card in deep plum with a soft glow of light on skin
-   PICTURE: plum band with layered translucent light rings and a fine wordmark
-   COLOUR and TYPE: plum #3a1f2b, blush #f4e4e1, rose accent #c7798b; Cormorant + Noto Serif KR titles, Noto Sans KR body
-   LAYOUT: band on top, white link cards overlap it, brand-coloured icon chips */
-:root{color-scheme:light dark;
-  --plum:#3a1f2b;--plum2:#4d2a3a;--rose:#c7798b;--blush:#f4e4e1;
-  --bg:light-dark(#f7efed,#150d11);
-  --card:light-dark(#ffffff,#22161b);
-  --ink:light-dark(#2a1a21,#f3e7ea);
-  --muted:light-dark(#86707a,#b9a2aa);
-  --line:light-dark(#efe2df,#33232a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--g1:#0f2f29;--g2:#173F38;--g3:#1d4a42;--gold:#C9B387;--gold2:#E2CFA4;--ivory:#F6F3EC;--mute:rgba(246,243,236,.62)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased}
-.band{position:relative;background:var(--plum);color:var(--blush);padding:56px 24px 96px;text-align:center;overflow:hidden}
-.band svg.glow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.band .inner{position:relative;max-width:440px;margin:0 auto}
-.word{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:46px;letter-spacing:.32em;line-height:1;margin:0 0 4px;padding-left:.32em}
-.word-sub{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.5em;opacity:.7;margin:0 0 26px;padding-left:.5em}
-h1{font-family:"Noto Serif KR",serif;font-weight:500;font-size:22px;margin:0 0 8px;letter-spacing:.02em}
-.tag{margin:0;font-size:14px;opacity:.8}
-.rule{width:28px;height:1px;background:var(--rose);margin:18px auto 0;opacity:.9}
-main{max-width:440px;margin:-64px auto 0;padding:0 18px 40px;position:relative}
-.links{display:flex;flex-direction:column;gap:10px}
-.links a{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px 12px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgba(58,31,43,.04),0 6px 18px rgba(58,31,43,.06);transition:transform .2s ease,box-shadow .2s ease;opacity:0;animation:rise .5s ease forwards}
-.links a:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(58,31,43,.06),0 12px 28px rgba(58,31,43,.10)}
-.links a:active{transform:scale(.98)}
-.links a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-.chip{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
-.chip svg{width:22px;height:22px}
-.t{flex:1;font-weight:500;font-size:16px;line-height:1.3}
-.t small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
-.go{color:var(--muted);font-size:20px;line-height:1}
-.links a.primary{background:var(--plum2);border-color:var(--plum2);color:#fff;min-height:72px}
-.links a.primary .t small,.links a.primary .go{color:rgba(255,255,255,.75)}
-.info{margin:22px 4px 0;padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:grid;gap:8px;font-size:14px}
-.info div{display:flex;gap:10px;align-items:baseline}
-.info b{font-weight:500;color:var(--muted);flex:none;width:44px}
-footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.04em}
+html{background:var(--g1)}
+body{margin:0;min-height:100vh;color:var(--ivory);font:15px/1.6 "Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;
+ background:radial-gradient(120% 60% at 50% 0%,#24584e 0%,var(--g2) 38%,var(--g1) 100%)}
+.wrap{max-width:440px;margin:0 auto;padding:30px 20px 36px;position:relative}
+.frame{position:fixed;inset:12px;border:1px solid rgba(201,179,135,.28);pointer-events:none;border-radius:4px}
+.lang{display:flex;justify-content:flex-end;gap:2px;padding:4px 2px 0}
+.lang button{all:unset;cursor:pointer;font:400 11.5px/1 "Noto Sans KR",sans-serif;letter-spacing:.12em;color:var(--mute);padding:8px 9px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.lang button[aria-pressed=true]{color:var(--gold2);border-bottom-color:var(--gold)}
+.lang button:focus-visible{outline:1px solid var(--gold2)}
+header{text-align:center;padding:22px 0 30px}
+.mono{width:66px;height:66px;margin:0 auto 22px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:30px;font-style:italic;color:var(--gold2);position:relative}
+.mono:after{content:"";position:absolute;inset:4px;border:1px solid rgba(201,179,135,.35);border-radius:50%}
+.word{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px;letter-spacing:.42em;padding-left:.42em;margin:0;color:var(--ivory);line-height:1.1}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 18px;color:var(--gold)}
+.orn i{display:block;width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn i:last-child{transform:scaleX(-1)}
+.orn b{width:5px;height:5px;transform:rotate(45deg);border:1px solid var(--gold)}
+h1{font-family:"Nanum Myeongjo",serif;font-weight:700;font-size:21px;margin:0 0 8px;letter-spacing:.06em}
+.tag{margin:0;font-size:12.5px;letter-spacing:.28em;color:var(--mute);font-weight:300}
+.links{display:flex;flex-direction:column;gap:11px;margin-top:6px}
+.links a{display:flex;align-items:center;gap:16px;min-height:66px;padding:12px 20px 12px 14px;border-radius:2px;
+ background:rgba(246,243,236,.035);border:1px solid rgba(201,179,135,.32);color:var(--ivory);text-decoration:none;
+ transition:background .25s,border-color .25s,transform .2s;opacity:0;animation:rise .6s ease forwards;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.links a:hover{background:rgba(201,179,135,.10);border-color:var(--gold)}
+.links a:active{transform:scale(.985)}
+.links a:focus-visible{outline:1px solid var(--gold2);outline-offset:3px}
+.chip{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(201,179,135,.45);color:var(--gold2)}
+.chip svg{width:19px;height:19px}
+.t{flex:1;font-weight:400;font-size:15.5px;letter-spacing:.03em;line-height:1.3}
+.t small{display:block;font-weight:300;font-size:12px;color:var(--mute);margin-top:3px;letter-spacing:.02em}
+.go{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:22px;line-height:1}
+.links a.primary{background:linear-gradient(135deg,#d8c497,#b99d68);border-color:#d8c497;color:#13302a;min-height:74px}
+.links a.primary .chip{border-color:rgba(19,48,42,.35);color:#13302a}
+.links a.primary .t{font-weight:500}
+.links a.primary .t small{color:rgba(19,48,42,.7)}
+.links a.primary .go{color:#13302a}
+.info{margin:28px 0 0;padding:20px 4px 0;border-top:1px solid rgba(201,179,135,.25);display:flex;justify-content:center;gap:26px;font-size:13px;color:var(--mute);letter-spacing:.04em;flex-wrap:wrap}
+.info b{color:var(--gold);font-weight:400;margin-right:8px;font-family:"Cormorant Garamond",serif;letter-spacing:.2em;font-size:12px}
+footer{margin-top:22px;text-align:center;font-family:"Cormorant Garamond",serif;color:rgba(201,179,135,.7);font-size:12px;letter-spacing:.35em}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.links a{animation:none;opacity:1;transition:none}}
 </style>
 </head>
 <body>
-<header class="band">
-  <svg class="glow" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <circle cx="330" cy="40" r="130" fill="#c7798b" opacity=".16"/>
-    <circle cx="330" cy="40" r="80" fill="#e9b7c1" opacity=".14"/>
-    <circle cx="40" cy="270" r="150" fill="#c7798b" opacity=".10"/>
-    <circle cx="70" cy="250" r="70" fill="#f4e4e1" opacity=".06"/>
-  </svg>
-  <div class="inner">
-    <p class="word">MYME</p>
-    <p class="word-sub">CLINIC</p>
-    <h1>마이미의원 선릉</h1>
-    <p class="tag">피부 · 리프팅 · 스킨부스터</p>
-    <div class="rule"></div>
-  </div>
+<div class="frame" aria-hidden="true"></div>
+<div class="wrap">
+<div class="lang" role="group" aria-label="Language">
+  <button data-l="ko">한국어</button><button data-l="en">EN</button><button data-l="ja">日本語</button><button data-l="zh">中文</button>
+</div>
+<header>
+  <div class="mono" aria-hidden="true">M</div>
+  <p class="word">MYME CLINIC</p>
+  <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
+  <h1 data-k="name">마이미의원 선릉</h1>
+  <p class="tag" data-k="tag">피부 · 리프팅 · 스킨부스터</p>
 </header>
-
 <main>
   <nav class="links" id="links"></nav>
-
   <section class="info" aria-label="병원 정보">
-    <div><b>위치</b><span>선릉역 5·6번 출구</span></div>
-    <div><b>전화</b><span>02-563-2332</span></div>
+    <span><b>LOCATION</b><span data-k="loc">선릉역 5·6번 출구</span></span>
+    <span><b>CALL</b><span data-k="tel">02-563-2332</span></span>
   </section>
-
-  <footer>© MYME CLINIC · mymeclinic.com</footer>
+  <footer>MYME CLINIC · SEOUL</footer>
 </main>
-
+</div>
 <script>
 {
-  const s = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  const s = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
   const icons = {
     cal:`<svg viewBox="0 0 24 24" ${s}><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/></svg>`,
-    chat:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4c5 0 9 3.1 9 7s-4 7-9 7c-.9 0-1.8-.1-2.6-.3L5 20l1-3.6C4.2 15.1 3 13.2 3 11c0-3.9 4-7 9-7z"/></svg>`,
+    chat:`<svg viewBox="0 0 24 24" ${s}><path d="M12 4c5 0 9 3.1 9 7s-4 7-9 7c-.9 0-1.8-.1-2.6-.3L5 20l1-3.6C4.2 15.1 3 13.2 3 11c0-3.9 4-7 9-7z"/></svg>`,
     phone:`<svg viewBox="0 0 24 24" ${s}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>`,
     map:`<svg viewBox="0 0 24 24" ${s}><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
     insta:`<svg viewBox="0 0 24 24" ${s}><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg>`,
-    yt:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>`,
+    yt:`<svg viewBox="0 0 24 24" ${s}><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>`,
     home:`<svg viewBox="0 0 24 24" ${s}><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>`
   };
 
-  const links = [
-    {label:'네이버 예약', note:'원하는 시간에 바로 예약하기', url:'https://m.booking.naver.com/booking/13/bizes/767835?area=pll', icon:'cal', bg:'#03c75a', fg:'#fff', primary:true},
-    {label:'카카오톡 상담', note:'시술 · 가격 문의', url:'http://pf.kakao.com/_GSMxlxj', icon:'chat', bg:'#fee500', fg:'#3a1d1d'},
-    {label:'전화 문의', note:'02-563-2332', url:'tel:02-563-2332', icon:'phone', bg:'#f4e4e1', fg:'#3a1f2b'},
-    {label:'오시는 길', note:'네이버 지도', url:'https://map.naver.com/p/search/%EB%A7%88%EC%9D%B4%EB%AF%B8%EC%9D%98%EC%9B%90%20%EC%84%A0%EB%A6%89', icon:'map', bg:'#e6f6ec', fg:'#0a8a43'},
-    {label:'인스타그램', note:'@mymeclinic', url:'https://www.instagram.com/mymeclinic', icon:'insta', bg:'#fbe7ef', fg:'#c13584'},
-    {label:'유튜브 닥터마이미', note:'피부 정보 영상', url:'https://www.youtube.com/channel/UCFiY5DbV-2U7p3Ls8O2jWIA', icon:'yt', bg:'#fde8e8', fg:'#e62117'},
-    {label:'홈페이지', note:'mymeclinic.com', url:'https://www.mymeclinic.com/', icon:'home', bg:'#efe7f0', fg:'#4d2a3a'}
+  const T = {
+    ko:{name:'마이미의원 선릉', tag:'피부 · 리프팅 · 스킨부스터', loc:'선릉역 5·6번 출구', tel:'02-563-2332', title:'마이미의원 링크',
+      links:[['네이버 예약','원하는 시간에 바로 예약하기'],['카카오톡 상담','시술 · 가격 문의'],['전화 문의','02-563-2332'],['오시는 길','네이버 지도'],['인스타그램','@mymeclinic'],['유튜브 닥터마이미','피부 정보 영상'],['홈페이지','mymeclinic.com']], home:'https://www.mymeclinic.com/'},
+    en:{name:'MYME Clinic Seolleung', tag:'SKIN · LIFTING · SKIN BOOSTERS', loc:'Seolleung Stn. Exit 5·6, Seoul', tel:'+82-2-563-2332', title:'MYME Clinic Links',
+      links:[['Book on Naver','Reserve your visit online'],['KakaoTalk Chat','Treatments & prices'],['Call Us','+82-2-563-2332'],['Directions','Naver Map'],['Instagram','@mymeclinic'],['YouTube · Dr.MYME','Skin care videos (Korean)'],['Website','English site']], home:'https://mymeclinic.com/en/'},
+    ja:{name:'マイミ医院 ソンルン', tag:'肌 · リフティング · スキンブースター', loc:'ソウル 宣陵(ソンルン)駅 5・6番出口', tel:'+82-2-563-2332', title:'マイミ医院 リンク',
+      links:[['NAVER予約','オンラインでご予約'],['カカオトーク相談','施術・料金のお問い合わせ'],['お電話','+82-2-563-2332'],['アクセス','NAVER地図'],['Instagram','@mymeclinic'],['YouTube ドクターマイミ','肌の情報動画（韓国語）'],['ホームページ','日本語サイト']], home:'https://mymeclinic.com/jp/'},
+    zh:{name:'MYME医院 宣陵', tag:'皮肤 · 提拉 · 水光焕肤', loc:'首尔 宣陵站 5·6号出口', tel:'+82-2-563-2332', title:'MYME医院 链接',
+      links:[['NAVER预约','在线预约'],['KakaoTalk咨询','项目 · 价格咨询'],['电话咨询','+82-2-563-2332'],['交通指南','NAVER地图'],['Instagram','@mymeclinic'],['YouTube Dr.MYME','皮肤知识视频（韩语）'],['官方网站','中文网站']], home:'https://mymeclinic.com/cn/'}
+  };
+
+  const base = [
+    {url:'https://m.booking.naver.com/booking/13/bizes/767835?area=pll', icon:'cal', primary:true},
+    {url:'http://pf.kakao.com/_GSMxlxj', icon:'chat'},
+    {url:'tel:+8225632332', icon:'phone'},
+    {url:'https://map.naver.com/p/search/%EB%A7%88%EC%9D%B4%EB%AF%B8%EC%9D%98%EC%9B%90%20%EC%84%A0%EB%A6%89', icon:'map'},
+    {url:'https://www.instagram.com/mymeclinic', icon:'insta'},
+    {url:'https://www.youtube.com/channel/UCFiY5DbV-2U7p3Ls8O2jWIA', icon:'yt'},
+    {url:'HOME', icon:'home'}
   ];
 
   const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const htmlLang = {ko:'ko', en:'en', ja:'ja', zh:'zh-CN'};
 
-  document.getElementById('links').innerHTML = links.map((l, i) =>
-    `<a href="${esc(l.url)}" target="_blank" rel="noopener"${l.primary ? ' class="primary"' : ''} style="animation-delay:${i * 60}ms">
-       <span class="chip" style="background:${l.bg};color:${l.fg}">${icons[l.icon]}</span>
-       <span class="t">${esc(l.label)}<small>${esc(l.note)}</small></span>
-       <span class="go" aria-hidden="true">›</span>
-     </a>`
-  ).join('');
+  function render(lang, animate){
+    const t = T[lang];
+    document.documentElement.lang = htmlLang[lang];
+    document.title = t.title;
+    document.querySelectorAll('[data-k]').forEach(el => { el.textContent = t[el.dataset.k]; });
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+    document.getElementById('links').innerHTML = base.map((l, i) =>
+      `<a href="${esc(l.url === 'HOME' ? t.home : l.url)}" target="_blank" rel="noopener"${l.primary ? ' class="primary"' : ''} style="${animate ? `animation-delay:${i * 60}ms` : 'animation:none;opacity:1'}">
+         <span class="chip">${icons[l.icon]}</span>
+         <span class="t">${esc(t.links[i][0])}<small>${esc(t.links[i][1])}</small></span>
+         <span class="go" aria-hidden="true">›</span>
+       </a>`).join('');
+  }
+
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (!T[lang]) { try { lang = localStorage.getItem('myme-lang'); } catch(e) {} }
+  if (!T[lang]) {
+    const n = (navigator.language || 'ko').toLowerCase();
+    lang = n.startsWith('ko') ? 'ko' : n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en';
+  }
+  render(lang, true);
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+    render(b.dataset.l, false);
+    try { localStorage.setItem('myme-lang', b.dataset.l); } catch(e) {}
+  }));
 }
 </script>
+
 </body>
 </html>
