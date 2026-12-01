@@ -73,6 +73,12 @@ footer{margin-top:22px;text-align:center;font-family:"Cormorant Garamond",serif;
 .vid-p:after{content:"";position:absolute;left:25px;top:20px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--gold2)}
 .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid rgba(201,179,135,.45)}
 .vid-t{margin:10px 2px 0;font-size:13px;color:var(--mute);line-height:1.5;text-align:center}
+.evt{display:block;margin:0 0 14px;padding:20px 22px 18px;text-decoration:none;text-align:center;position:relative;background:linear-gradient(160deg,#6B1F2E,#4A1220);border:1px solid #C9A96A;color:#F7F1E8;opacity:0;animation:rise .6s ease forwards}
+.evt:after{content:"";position:absolute;inset:5px;border:1px solid rgba(233,201,138,.35);pointer-events:none}
+.evt-e{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:11px;letter-spacing:.42em;color:#E9C98A}
+.evt-t{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:34px;line-height:1.1;margin-top:4px}
+.evt-k{display:block;font-size:13px;margin-top:6px;color:rgba(247,241,232,.85)}
+.evt-go{display:inline-block;margin-top:10px;font-size:12.5px;color:#E9C98A;border-bottom:1px solid rgba(233,201,138,.5);padding-bottom:1px}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.links a{animation:none;opacity:1;transition:none}}
 </style>
@@ -91,6 +97,12 @@ footer{margin-top:22px;text-align:center;font-family:"Cormorant Garamond",serif;
   <p class="tag" data-k="tag">피부 · 리프팅 · 스킨부스터</p>
 </header>
 <main>
+  <a class="evt" href="https://mymeclinic.com/bbs/board.php?bo_table=10_4&wr_id=10" target="_blank" rel="noopener">
+    <span class="evt-e">HOLIDAY EDITION</span>
+    <span class="evt-t">December Event</span>
+    <span class="evt-k" data-k="evk">12월 한정 이벤트 · 연말 광채 듀오 59만원~</span>
+    <span class="evt-go" data-k="evg">이벤트 보기 →</span>
+  </a>
   <nav class="links" id="links"></nav>
   <section class="vid" aria-label="video">
     <p class="vid-h"><span data-k="vh">닥터마이미 추천 영상</span></p>
@@ -139,16 +151,16 @@ footer{margin-top:22px;text-align:center;font-family:"Cormorant Garamond",serif;
   };
 
   const T = {
-    ko:{vh:'닥터마이미 추천 영상', name:'마이미의원 선릉', tag:'피부 · 리프팅 · 스킨부스터', loc:'선릉역 5·6번 출구 · 도보 1분', tel:'02-563-2332', title:'마이미의원 링크', home:'https://www.mymeclinic.com/',
+    ko:{evk:'12월 한정 이벤트 · 연말 광채 듀오 59만원~', evg:'이벤트 보기 →', vh:'닥터마이미 추천 영상', name:'마이미의원 선릉', tag:'피부 · 리프팅 · 스킨부스터', loc:'선릉역 5·6번 출구 · 도보 1분', tel:'02-563-2332', title:'마이미의원 링크', home:'https://www.mymeclinic.com/',
       order:['naver','kakao','talk','phone','map','insta','yt','home','wa','line','wechat'],
       t:{naver:['네이버 예약','원하는 시간에 바로 예약하기'], kakao:['카카오톡 상담','시술 · 가격 문의'], talk:['네이버 톡톡','네이버에서 바로 문의'], wa:['WhatsApp','외국인 상담 · +82 10-2532-2390'], line:['LINE','외국인 상담'], wechat:['WeChat','아이디 mymeclinic · QR 보기'], phone:['전화 문의','02-563-2332'], map:['오시는 길','네이버 지도'], insta:['인스타그램','@mymeclinic'], yt:['유튜브 닥터마이미','피부 정보 영상'], home:['홈페이지','mymeclinic.com']}},
-    en:{vh:'Featured video · Dr.MYME (Korean)', name:'MYME Clinic Seolleung', tag:'SKIN · LIFTING · SKIN BOOSTERS', loc:'Seolleung Stn. Exit 5 & 6 · 1 min walk', tel:'+82-2-563-2332', title:'MYME Clinic Links', home:'https://mymeclinic.com/en/',
+    en:{evk:'December only · Year-end Glow Duo from ₩590,000', evg:'See the offers →', vh:'Featured video · Dr.MYME (Korean)', name:'MYME Clinic Seolleung', tag:'SKIN · LIFTING · SKIN BOOSTERS', loc:'Seolleung Stn. Exit 5 & 6 · 1 min walk', tel:'+82-2-563-2332', title:'MYME Clinic Links', home:'https://mymeclinic.com/en/',
       order:['wa','line','wechat','kakao','naver','phone','gmap','insta','yt','home'],
       t:{wa:['Chat on WhatsApp','Bookings & inquiries'], line:['Chat on LINE','Bookings & inquiries'], wechat:['WeChat','ID: mymeclinic · show QR'], gmap:['Directions','Google Maps'], kakao:['KakaoTalk','MYME Clinic channel'], naver:['Book on Naver','Online booking'], phone:['Call Us','+82-2-563-2332'], map:['Directions','Naver Map'], insta:['Instagram','@mymeclinic'], yt:['YouTube · Dr.MYME','Skin care videos (Korean)'], home:['Website','mymeclinic.com/en']}},
-    ja:{vh:'おすすめ動画 · ドクターマイミ（韓国語）', name:'マイミ医院 宣陵', tag:'肌 · リフティング · スキンブースター', loc:'宣陵(ソンルン)駅 5・6番出口 · 徒歩1分', tel:'+82-2-563-2332', title:'マイミ医院 リンク', home:'https://mymeclinic.com/jp/',
+    ja:{evk:'12月限定 · 年末グロウデュオ 59万ウォン〜', evg:'イベントを見る →', vh:'おすすめ動画 · ドクターマイミ（韓国語）', name:'マイミ医院 宣陵', tag:'肌 · リフティング · スキンブースター', loc:'宣陵(ソンルン)駅 5・6番出口 · 徒歩1分', tel:'+82-2-563-2332', title:'マイミ医院 リンク', home:'https://mymeclinic.com/jp/',
       order:['line','wa','wechat','kakao','naver','phone','gmap','insta','yt','home'],
       t:{line:['LINEで予約・相談','友だち追加してチャット'], wechat:['WeChat','ID: mymeclinic · QRを表示'], gmap:['アクセス','Googleマップ'], wa:['WhatsAppで予約・相談','+82 10-2532-2390'], kakao:['カカオトーク','MYME Clinic チャンネル'], naver:['NAVER予約','オンラインでご予約'], phone:['お電話でのお問い合わせ','+82-2-563-2332'], map:['アクセス','NAVER地図'], insta:['Instagram','@mymeclinic'], yt:['YouTube ドクターマイミ','肌の情報動画（韓国語）'], home:['ホームページ','日本語サイト']}},
-    zh:{vh:'推荐视频 · Dr.MYME（韩语）', name:'MYME Clinic 宣陵', tag:'皮肤管理 · 提拉 · 水光注射', loc:'宣陵站 5、6号出口 · 步行1分钟', tel:'+82-2-563-2332', title:'MYME Clinic 链接', home:'https://mymeclinic.com/cn/',
+    zh:{evk:'12月限定 · 年末焕亮组合 59万韩元起', evg:'查看活动 →', vh:'推荐视频 · Dr.MYME（韩语）', name:'MYME Clinic 宣陵', tag:'皮肤管理 · 提拉 · 水光注射', loc:'宣陵站 5、6号出口 · 步行1分钟', tel:'+82-2-563-2332', title:'MYME Clinic 链接', home:'https://mymeclinic.com/cn/',
       order:['wechat','wa','line','kakao','naver','phone','gmap','insta','yt','home'],
       t:{wa:['WhatsApp 预约咨询','+82 10-2532-2390'], line:['LINE 预约咨询','添加好友咨询'], wechat:['微信 预约咨询','微信号 mymeclinic · 查看二维码'], gmap:['交通指南','Google 地图'], kakao:['KakaoTalk 咨询','MYME Clinic 频道'], naver:['NAVER预约','在线预约'], phone:['电话咨询','+82-2-563-2332'], map:['交通指南','NAVER地图'], insta:['Instagram','@mymeclinic'], yt:['YouTube Dr.MYME','皮肤知识视频（韩语）'], home:['官方网站','中文网站']}}
   };
