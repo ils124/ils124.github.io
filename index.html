@@ -176,7 +176,7 @@ footer{margin-top:22px;text-align:center;font-family:"Cormorant Garamond",serif;
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
     document.getElementById('links').innerHTML = t.order.map((k, i) => {
       const l = L[k];
-      return `<a href="${esc(l.url === 'HOME' ? t.home : l.url)}"${l.copy ? ` data-copy="${esc(l.copy)}"` : ' target="_blank" rel="noopener"'}${i === 0 ? ' class="primary"' : ''} style="${animate ? `animation-delay:${i * 55}ms` : 'animation:none;opacity:1'}">
+      return `<a data-b="${k}" href="${esc(l.url === 'HOME' ? t.home : l.url)}"${l.copy ? ` data-copy="${esc(l.copy)}"` : ' target="_blank" rel="noopener"'}${i === 0 ? ' class="primary"' : ''} style="${animate ? `animation-delay:${i * 55}ms` : 'animation:none;opacity:1'}">
          <span class="chip">${icons[l.icon]}</span>
          <span class="t">${esc(t.t[k][0])}<small>${esc(t.t[k][1])}</small></span>
          <span class="go" aria-hidden="true">›</span>
@@ -218,6 +218,19 @@ footer{margin-top:22px;text-align:center;font-family:"Cormorant Garamond",serif;
     lang = n.startsWith('ko') ? 'ko' : n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en';
   }
   render(lang, true);
+  // 채널별 통계: 어느 채널에서 왔는지(?c=)와 누른 버튼 종류만 홈페이지 카운터로 보냄 · 개인정보 없음
+  const CH = ['ig','igen','yt','dg','qr'];
+  let ch = (new URLSearchParams(location.search).get('c') || '').toLowerCase();
+  if (!CH.includes(ch)) {
+    const rf = document.referrer || '';
+    ch = /instagram/.test(rf) ? 'ig' : /youtube|youtu\.be/.test(rf) ? 'yt' : /daangn|karrot/.test(rf) ? 'dg' : 'etc';
+  }
+  const beacon = (e, v) => { try { navigator.sendBeacon('https://mymeclinic.com/myme_cnt.php', new URLSearchParams({e, v})); } catch(err) {} };
+  beacon('lv', ch);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('#links a[data-b], a.evt, .vid-f'); if (!a) return;
+    beacon('lc', ch + '|' + (a.dataset.b || (a.classList.contains('evt') ? 'ev' : 'vid')));
+  }, true);
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
     render(b.dataset.l, false);
     try { localStorage.setItem('myme-lang', b.dataset.l); } catch(e) {}
