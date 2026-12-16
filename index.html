@@ -219,7 +219,7 @@ footer{margin-top:22px;text-align:center;font-family:"Cormorant Garamond",serif;
   }
   render(lang, true);
   // 채널별 통계: 어느 채널에서 왔는지(?c=)와 누른 버튼 종류만 홈페이지 카운터로 보냄 · 개인정보 없음
-  const CH = ['ig','igen','iggl','yt','dg','qr'];
+  const CH = ['ig','igen','iggl','yt','dg','qr','nt'];
   let ch = (new URLSearchParams(location.search).get('c') || '').toLowerCase();
   if (!CH.includes(ch)) {
     const rf = document.referrer || '';
