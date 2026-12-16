@@ -13,7 +13,7 @@ t = re.sub(r"[\U0001F000-\U0001FAFF☀-➿️]", "", t)  # 이모지 뺌
 t = re.sub(r"\s+", " ", t).strip()
 if not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid): sys.exit("bad id")
 p = "index.html"; s = open(p, encoding="utf-8").read()
-n = re.subn(r'(<button class="vid-f" type="button" data-id=")[^"]+(">\s*<img src="https://i\.ytimg\.com/vi/)[^/]+(/hqdefault\.jpg")', rf"\g<1>{vid}\g<2>{vid}\g<3>", s)
+n = re.subn(r'(<button class="vid-f" type="button" data-id=")[^"]+(">\s*<img src="https://i\.ytimg\.com/vi/)[^/]+(/maxresdefault\.jpg")', rf"\g<1>{vid}\g<2>{vid}\g<3>", s)
 s2, c1 = n
 s2, c2 = re.subn(r'(<p class="vid-t">)[^<]*(</p>)', lambda m: m.group(1) + html.escape(t, quote=False) + m.group(2), s2)
 if c1 != 1 or c2 != 1: sys.exit(f"markers not found {c1} {c2}")
