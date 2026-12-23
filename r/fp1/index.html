@@ -66,7 +66,7 @@ a:focus-visible{outline:2px solid #a8895a;outline-offset:3px}
 .bleed{margin:0 -26px}
 #mfd,#mdp{padding:44px 0 52px!important}#p-find #mfd{--g:#3b322a;--gold:#cdb894}#mfd:before{display:none}#p-plan #mdp{--g:#3b322a;--gold:#a8895a;background:#fff!important}
 #mfd .mfd_w,#mdp .mdp_w{padding:0 22px!important}
-#mfd .mfd_w,#mdp .mdp_w{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}.tohome{text-align:center;padding:0 22px 44px;background:#fff}.tohome[hidden]{display:none}#p-find .tohome{background:#3b322a}.tohome a{display:inline-block;padding:13px 26px;border-radius:999px;border:1px solid #cdb894;color:#3b322a;background:#faf8f4;text-decoration:none;font-size:15px;font-weight:500}#p-find .tohome a{color:#faf8f4;background:transparent}.tohome a:focus-visible{outline:2px solid #a8895a;outline-offset:2px}#mfd .mfd_tx.main p{color:rgba(255,255,255,.82)}
+#mfd .mfd_w,#mdp .mdp_w{grid-template-columns:minmax(0,1fr)!important;gap:24px!important}#mfd .mfd_tx.main p{color:rgba(255,255,255,.82)}
 .nas{padding:44px 0 0;text-align:center}.nas .ic{width:72px;height:72px;border-radius:18px;margin:0 auto 18px;display:block;box-shadow:0 6px 18px rgba(46,41,36,.12)}
 .nas h2{margin:0 0 12px;padding:0;border:0}.nas .sub{color:#7a6e62;margin-bottom:30px}
 .nas ul{list-style:none;padding:0;margin:0 0 30px;text-align:left}.nas li{padding:16px 2px;border-bottom:1px solid #eee6da;margin:0}.nas li b{display:block;font-family:'Noto Serif KR',serif;font-weight:600;font-size:17px;color:#2e2924;margin-bottom:2px}.nas li span{font-size:15px;color:#5c5249}
@@ -247,7 +247,7 @@ app.addEventListener('click',e=>{const l=e.target.closest('a[data-m]');if(l){mc(
  if(k==='go'){if(!A.step)mc('start',C[A.c[0][0]][0]);A.step++;quiz(1)}if(k==='bk'){A.step--;quiz(2)}if(k==='re'){mc('again');A=fresh();quiz(2)}
 });
 quiz();
-})();</script></section><div class="tohome" hidden><a href="#mat">← 받은 자료로 돌아가기</a></div></div><div class="tp bleed" id="p-plan" hidden><section id="mdp"><style>#mdp{--g:#173F38;--gold:#A88A55;--p:#F6F3EC;--t:#1E2B28;--m:#62625A;--l:#E6DFD0;background:#fff;color:var(--t);padding:84px 0 92px;font-family:notosans,'Noto Sans KR','맑은 고딕',sans-serif;word-break:keep-all;text-align:left}
+})();</script></section></div><div class="tp bleed" id="p-plan" hidden><section id="mdp"><style>#mdp{--g:#173F38;--gold:#A88A55;--p:#F6F3EC;--t:#1E2B28;--m:#62625A;--l:#E6DFD0;background:#fff;color:var(--t);padding:84px 0 92px;font-family:notosans,'Noto Sans KR','맑은 고딕',sans-serif;word-break:keep-all;text-align:left}
 #mdp *{box-sizing:border-box}#mdp :is(h3,h4,p,ul,li,a,button,span,small,b,label,input){font-family:inherit;letter-spacing:normal;text-indent:0;float:none}#mdp button{font:inherit;cursor:pointer}
 #mdp .mdp_w{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:56px;align-items:start}
 #mdp .mdp_k{font-size:13px;letter-spacing:.18em;color:var(--gold);font-weight:700}
@@ -346,7 +346,7 @@ $c.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)r
  if(d.a==='kk'){mc('pk',F.kind);const t=txt();const kh=document.getElementById('mdp_kh');try{await navigator.clipboard.writeText(t);if(kh){kh.innerHTML='<b>플랜을 복사했어요.</b> 카톡 대화창을 길게 눌러 붙여넣기 하고 보내 주세요.';kh.classList.add('on')}}catch{if(kh){kh.innerHTML='자동 복사가 안 됐어요. 카톡 창에 행사 날짜와 고민을 적어 주세요.';kh.classList.add('on')}}window.open(KK,'_blank','noopener')}});
 $c.addEventListener('input',e=>{if(e.target.id==='mdp_d'){F.date=e.target.value;const g=$c.querySelector('[data-a=n]');if(g)g.disabled=!(F.date>today())}});
 draw();
-})();</script></section><div class="tohome" hidden><a href="#mat">← 받은 자료로 돌아가기</a></div></div><div class="tp" id="p-nas" hidden><div class="nas"><img class="ic" src="/r/nasida.png" alt=""><h2>나시다 · 나의 시술 다이어리</h2><p class="sub">받은 시술을 기록해 두면<br>다음에 언제 받으면 좋을지 알려 드려요.</p><ul><li><b>받은 시술과 날짜 기록</b><span>어떤 시술을 언제 받았는지 한곳에 모아 둬요.</span></li><li><b>다시 받을 때 확인</b><span>마지막으로 받은 날과 다음에 볼 시기를 보여 드려요.</span></li><li><b>시술 후 홈케어</b><span>오늘, 일주일 동안 조심할 것을 시술별로 확인해요.</span></li><li><b>기록은 내 휴대폰에만</b><span>따로 가입하지 않아도 되고, 기록은 내 휴대폰에만 저장돼요.</span></li></ul><a class="open" data-k="nasida" href="https://nasida.co.kr" target="_blank" rel="noopener">나시다 열어 보기</a><p class="tip">자주 보신다면 홈 화면에 추가해 두면 앱처럼 바로 열려요.</p></div></div><div class="end"><div class="sum">라인은 티타늄, 피부결은 스킨보톡스로.<br>팔로워 전용 45만원 · 99만원 (부가세 별도)<br>1월 31일까지, 예약할 때 「팔로워 가격」이라고 말씀해 주세요.</div><div class="btns">
+})();</script></section></div><div class="tp" id="p-nas" hidden><div class="nas"><img class="ic" src="/r/nasida.png" alt=""><h2>나시다 · 나의 시술 다이어리</h2><p class="sub">받은 시술을 기록해 두면<br>다음에 언제 받으면 좋을지 알려 드려요.</p><ul><li><b>받은 시술과 날짜 기록</b><span>어떤 시술을 언제 받았는지 한곳에 모아 둬요.</span></li><li><b>다시 받을 때 확인</b><span>마지막으로 받은 날과 다음에 볼 시기를 보여 드려요.</span></li><li><b>시술 후 홈케어</b><span>오늘, 일주일 동안 조심할 것을 시술별로 확인해요.</span></li><li><b>기록은 내 휴대폰에만</b><span>따로 가입하지 않아도 되고, 기록은 내 휴대폰에만 저장돼요.</span></li></ul><a class="open" data-k="nasida" href="https://nasida.co.kr" target="_blank" rel="noopener">나시다 열어 보기</a><p class="tip">자주 보신다면 홈 화면에 추가해 두면 앱처럼 바로 열려요.</p></div></div><div class="end"><div class="sum">라인은 티타늄, 피부결은 스킨보톡스로.<br>팔로워 전용 45만원 · 99만원 (부가세 별도)<br>1월 31일까지, 예약할 때 「팔로워 가격」이라고 말씀해 주세요.</div><div class="btns">
 <a class="b1" data-k="book" href="https://m.booking.naver.com/booking/13/bizes/767835">네이버로 예약하기</a>
 <a class="b2" data-k="kakao" href="http://pf.kakao.com/_GSMxlxj">카톡으로 상담하기</a>
 <a class="b3" data-k="tel" href="tel:025632332">전화 02-563-2332</a></div>
@@ -356,5 +356,4 @@ function show(t,push){if(!M[t])t='mat';if(typeof M[t]==='string')t=M[t];cur=t;do
 var sm=document.querySelector('.end .sum');if(sm)sm.hidden=t!=='mat';document.querySelectorAll('.tabs a').forEach(function(a){if(a.dataset.t===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 if(push){history.replaceState(null,'','#'+t);window.scrollTo({top:0});try{navigator.sendBeacon('https://mymeclinic.com/myme_cnt.php',new URLSearchParams({e:'lc',v:'dm_fp1|tab_'+t}))}catch(x){}}}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var t=a.getAttribute('href').slice(1);if(M[t]){e.preventDefault();show(t,1)}});
-show(location.hash.slice(1),0)})();</script><script>(function(){function chk(){[['p-find','.mfd_tx'],['p-plan','.mdp_it']].forEach(function(x){var p=document.getElementById(x[0]);if(!p)return;var h=p.querySelector('.tohome');if(h)h.hidden=!p.querySelector(x[1])})}
-new MutationObserver(chk).observe(document.body,{childList:true,subtree:true});chk()})();</script></body></html>
+show(location.hash.slice(1),0)})();</script></body></html>
